@@ -108,13 +108,13 @@ const guestFavoriteX = xForIndex(39) + barWidth / 2;
 
 <style>
   .rating-chart {
-    --bg: #faf8f5;
-    --text: #1a1a1a;
-    --muted: #555555;
-    --grid: #e8e3dc;
-    --copper: #c17f59;
-    --superhost: #b87333;
-    --favorite: #2c5282;
+    --bg: light-dark(#faf8f5, #201D19);
+    --text: light-dark(#1a1a1a, #ECE6DC);
+    --muted: light-dark(#555555, #ADA699);
+    --grid: light-dark(#e8e3dc, #36312B);
+    --copper: light-dark(#c17f59, #D9976E);
+    --superhost: light-dark(#b87333, #D99A5B);
+    --favorite: light-dark(#2c5282, #86A9DC);
     margin: 2rem 0;
     padding: 1.25rem;
     background: var(--bg);
@@ -158,13 +158,13 @@ const guestFavoriteX = xForIndex(39) + barWidth / 2;
     padding: 0.45rem 0.8rem;
     font-family: var(--font-body);
     font-size: 0.9rem;
-    color: #333333;
-    background: #e8e3dc;
+    color: light-dark(#333333, #DDD6CB);
+    background: var(--grid);
     cursor: pointer;
   }
 
   button[aria-pressed='true'] {
-    color: #fff;
+    color: var(--color-on-accent);
     background: var(--copper);
     font-weight: 600;
   }
@@ -272,8 +272,8 @@ const guestFavoriteX = xForIndex(39) + barWidth / 2;
     transform: translate(12px, 12px);
     padding: 0.5rem 0.6rem;
     border-radius: 4px;
-    background: rgba(250, 248, 245, 0.96);
-    box-shadow: 0 8px 24px rgba(47, 40, 32, 0.14);
+    background: light-dark(rgba(250, 248, 245, 0.96), rgba(38, 35, 30, 0.96));
+    box-shadow: 0 8px 24px light-dark(rgba(47, 40, 32, 0.14), rgba(0, 0, 0, 0.5));
     color: var(--text);
     font-family: var(--font-body);
     font-size: 0.86rem;

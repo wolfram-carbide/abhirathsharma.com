@@ -200,11 +200,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .figure-number { margin: 0; }
   .chart-scroll { overflow-x: auto; overflow-y: visible; scrollbar-width: thin; }
   .chart-scroll svg { display: block; width: 100%; min-width: 700px; height: auto; overflow: visible; }
-  :global(.gridline) { stroke: #E6E3DC; stroke-width: 1; }
-  :global(.axis) { stroke: #5F6265; stroke-width: 1.2; }
-  :global(.arrow) { fill: #5F6265; }
-  :global(.tick) { fill: #5F6265; font-family: var(--font-mono); font-size: 12.5px; }
-  :global(.axis-label) { fill: #181A1B; font-family: var(--font-heading); font-size: 14px; }
+  :global(.gridline) { stroke: light-dark(#E6E3DC, #36312B); stroke-width: 1; }
+  :global(.axis) { stroke: light-dark(#5F6265, #A39C91); stroke-width: 1.2; }
+  :global(.arrow) { fill: light-dark(#5F6265, #A39C91); }
+  :global(.tick) { fill: light-dark(#5F6265, #A39C91); font-family: var(--font-mono); font-size: 12.5px; }
+  :global(.axis-label) { fill: var(--color-text); font-family: var(--font-heading); font-size: 14px; }
   :global(.mark circle) { fill: var(--cobalt); stroke: var(--color-bg); stroke-width: 2; }
   :global(.mark text) { fill: #FCFBF8; font-family: var(--font-mono); font-size: 10px; font-weight: 500; pointer-events: none; }
   :global(.mark-de circle) { fill: var(--mustard); }
@@ -212,7 +212,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   :global(.mark-sc circle) { fill: var(--teal); }
   :global(.us-reference) { stroke: var(--vermilion); stroke-width: 1.5; }
   :global(.us-arrow) { fill: var(--vermilion); }
-  :global(.us-label) { fill: #181A1B; font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; }
+  :global(.us-label) { fill: var(--color-text); font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; }
   :global(.trend-line) { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
   :global(.trend-point) { stroke: var(--color-bg); stroke-width: 1; }
   :global(.trend-line.trend-de) { stroke: var(--mustard); }

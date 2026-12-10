@@ -11,7 +11,8 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkDirective, remarkAside],
     shikiConfig: {
-      theme: 'github-light',
+      themes: { light: 'github-light', dark: 'github-dark' },
+      defaultColor: false,
     },
   },
   redirects: {

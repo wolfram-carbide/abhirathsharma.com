@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title: string;
@@ -17,6 +18,15 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <meta name="theme-color" content="#FCFAF6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1815" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Apply a saved theme before first paint so the page never flashes.
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <header>
@@ -26,6 +36,7 @@ const currentPath = Astro.url.pathname;
         <a href="/projects" class={currentPath.startsWith('/projects') ? 'active' : ''}>Side projects</a>
         <a href="/about" class={currentPath.startsWith('/about') ? 'active' : ''}>About me</a>
       </nav>
+      <ThemeToggle />
     </header>
 
     <main>
@@ -40,12 +51,16 @@ const currentPath = Astro.url.pathname;
 
 <style>
   header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
     margin-bottom: 3rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--color-border);
   }
 
   nav {
+    flex: 1;
     display: flex;
     gap: 1.5rem;
     flex-wrap: wrap;
