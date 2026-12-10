@@ -1,0 +1,162 @@
+---
+// Light/dark switch. The page follows the OS setting until the reader picks
+// a side; choosing the side the OS already uses goes back to following it.
+---
+
+<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <mask id="theme-toggle-moon">
+      <rect width="24" height="24" fill="#fff" />
+      <circle class="cut" cx="17.5" cy="6.5" r="6.5" fill="#000" />
+    </mask>
+    <g mask="url(#theme-toggle-moon)">
+      <circle class="core" cx="12" cy="12" r="5" fill="currentColor" />
+    </g>
+    <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M12 1.75v1.5M12 20.75v1.5M1.75 12h1.5M20.75 12h1.5M4.75 4.75l1.06 1.06M18.19 18.19l1.06 1.06M4.75 19.25l1.06-1.06M18.19 5.81l1.06-1.06" />
+    </g>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const themeColors = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+
+  const system = () => (systemDark.matches ? 'dark' : 'light');
+  const current = () => root.dataset.theme ?? system();
+
+  function sync() {
+    button.setAttribute('aria-pressed', String(current() === 'dark'));
+    // Tint the mobile browser bar to match the page.
+    const bg = getComputedStyle(root).backgroundColor;
+    themeColors.forEach((meta) => (meta.content = bg));
+  }
+
+  function setTheme(theme: string | null) {
+    if (theme && theme !== system()) root.dataset.theme = theme;
+    else delete root.dataset.theme;
+    try {
+      if (root.dataset.theme) localStorage.setItem('theme', root.dataset.theme);
+      else localStorage.removeItem('theme');
+    } catch {}
+    sync();
+  }
+
+  button.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    if (document.startViewTransition && !reduceMotion.matches) {
+      document.startViewTransition(() => setTheme(next));
+    } else {
+      setTheme(next);
+    }
+  });
+
+  systemDark.addEventListener('change', sync);
+  // Keep other open tabs in step.
+  addEventListener('storage', (e) => e.key === 'theme' && setTheme(e.newValue));
+  sync();
+</script>
+
+<style>
+  .theme-toggle {
+    /* 44px tap target, pulled back so it lines up with the nav text */
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.6rem -0.75rem -0.6rem 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    view-transition-name: theme-toggle;
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-accent);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -4px;
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    overflow: visible;
+  }
+
+  .core,
+  .cut,
+  .rays {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  }
+
+  /* Sun: the cut-out circle waits off to the upper right. */
+  .cut {
+    transform: translate(9px, -9px);
+  }
+
+  /* Moon: the core grows, the cut slides in, the rays fold away. */
+  :global([data-theme='dark']) .core {
+    transform: scale(1.75);
+  }
+
+  :global([data-theme='dark']) .cut {
+    transform: none;
+  }
+
+  :global([data-theme='dark']) .rays {
+    transform: rotate(-45deg) scale(0.5);
+    opacity: 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .core {
+      transform: scale(1.75);
+    }
+
+    :global(:root:not([data-theme='light'])) .cut {
+      transform: none;
+    }
+
+    :global(:root:not([data-theme='light'])) .rays {
+      transform: rotate(-45deg) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .core,
+    .cut,
+    .rays {
+      transition: none;
+    }
+  }
+
+  /* Without light-dark() the site can only be light, so hide the switch. */
+  @supports not (color: light-dark(#000, #fff)) {
+    .theme-toggle {
+      display: none;
+    }
+  }
+
+  /* The icon animates live during the page cross-fade instead of ghosting. */
+  :global(::view-transition-old(theme-toggle)) {
+    display: none;
+  }
+
+  :global(::view-transition-new(theme-toggle)) {
+    animation: none;
+  }
+</style>

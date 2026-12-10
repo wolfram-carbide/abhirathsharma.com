@@ -1,18 +1,52 @@
 /* Fonts from Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Literata:wght@400;600;700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
+/*
+ * Theming
+ * Every color is defined once as light-dark(<light>, <dark>). The browser
+ * picks a side from `color-scheme`: by default it follows the OS setting,
+ * and the toggle pins it by setting <html data-theme="light|dark">.
+ */
 :root {
+  color-scheme: light dark;
+
   /* Colors */
-  --color-accent: #C17F59;
-  --color-bg: #FCFAF6;
-  --color-text: #262421;
-  --color-muted: #918B82;
-  --color-border: #EAE6DD;
+  --color-accent: light-dark(#C17F59, #D9976E);
+  --color-accent-strong: light-dark(#A66947, #EBB38F);
+  --color-on-accent: light-dark(#FFFFFF, #1A1815);
+  --color-bg: light-dark(#FCFAF6, #1A1815);
+  --color-bg-secondary: light-dark(#F8F9FA, #23201C);
+  --color-text: light-dark(#262421, #ECE6DC);
+  --color-muted: light-dark(#918B82, #9D968B);
+  --color-border: light-dark(#EAE6DD, #2F2B26);
 
   /* Fonts */
   --font-heading: 'Literata', serif;
   --font-body: 'DM Sans', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* Browsers without light-dark() (pre-2024) keep the original light palette. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --color-accent: #C17F59;
+    --color-accent-strong: #A66947;
+    --color-on-accent: #FFFFFF;
+    --color-bg: #FCFAF6;
+    --color-bg-secondary: #F8F9FA;
+    --color-text: #262421;
+    --color-muted: #918B82;
+    --color-border: #EAE6DD;
+  }
+}
+
+/* Theme switches cross-fade (see ThemeToggle); keep it quick. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
 }
 
 * {
@@ -89,6 +123,12 @@ pre {
 pre code {
   background: none;
   padding: 0;
+}
+
+/* Shiki emits both palettes as variables; pick one per theme. */
+.astro-code,
+.astro-code span {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 .date, .tag {
