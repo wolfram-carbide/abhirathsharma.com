@@ -20,6 +20,8 @@ In an AI native company I know, the holiday and reimbursement policy was immense
 
 AI also tends to be a good critic, but an average writer, because critiquing is about tearing it apart with as many points as possible. Good writing is about editing, and often reducing.
 
+![Tweet by Dwarkesh Patel: AIs suck at writing, yet nearly everything is clearer and easier to understand when an LLM explains it](/images/posts/ai-elegant-solutions/dwarkesh-tweet.png)
+
 ### Easy to start, exhausting to finish
 
 It is still both exciting and exhausting to work with AI. Exciting because you feel like you are really close to your final artefact (code, ppt, document etc.). Exhausting because expectations have kept pace with model improvements, and decision fatigue is real. Judging from my feed on X (Twitter), and some anecdotes, it feels like more people want to take a break from AI during Christmas break this year than last year.
@@ -51,4 +53,4 @@ Pure vibe coding platforms might not grow. But the habit will survive. Consider 
 
 ### Opportunity for AI adoption
 
-Beyond the bubble of X (Twitter), there is an audience (think LinkedIn, WhatsApp and potentially your parents) that is unaware of the full depth and breadth of possibilities. They don't know that ChatGPT can connect to ElevenLabs and do magical things with voice, video and presentations. A hospital might know that scheduling apps are super easy to build, and need fewer people to manage. And that's why there is still a HUGE opportunity to deploy AI in medium-sized or smaller businesses that are slightly behind the adoption curve.
+Beyond the bubble of X (Twitter), there is an audience (think LinkedIn, WhatsApp and potentially your parents) that is unaware of the full depth and breadth of possibilities. They don't know that ChatGPT can connect to ElevenLabs and do magical things with voice, video and presentations. A hospital might not know that scheduling apps are super easy to build, and need fewer people to manage. And that's why there is still a HUGE opportunity to deploy AI in medium-sized or smaller businesses that are slightly behind the adoption curve.
