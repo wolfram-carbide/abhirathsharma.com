@@ -204,6 +204,21 @@ const { Content } = await post.render();
     margin-bottom: 0;
   }
 
+  /* Transparent chart with dark text: keep a white card behind it, here and in the lightbox */
+  .content :global(img[src*="leverage-"]),
+  .lightbox-img[src*="leverage-"] {
+    background: #fff;
+    padding: 0.75rem;
+  }
+
+  .content :global(img[src*="leverage-"]) {
+    width: 100%;
+  }
+
+  .lightbox-img[src*="leverage-"] {
+    width: 90vw;
+  }
+
   .engagement {
     margin: 4rem 0 3rem;
     padding: 2rem 0;
