@@ -69,4 +69,6 @@ Leverage is what your work is worth, minus the damage it does, per hour you put 
 
 ![Bar chart of good done, damage done and leverage. Before AI: +0.75, -0.25, leverage +0.5. AI flat out: +2.1, -3.5, leverage -1.4. AI, fewer and better: +2.0, -0.2, leverage +1.8](/images/posts/ai-elegant-solutions/leverage-three-scenarios.svg)
 
+*Illustrative numbers*
+
 More on this later!
